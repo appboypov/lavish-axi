@@ -160,7 +160,7 @@ export const PLAYBOOKS = [
 
 </script>
 \`\`\``,
-      "Pick a Shiki theme pair that matches the artifact's DaisyUI or Tailwind direction and light or dark mode; replace the GitHub pair above when the page is not GitHub-like.",
+      "Pick a Shiki theme pair that matches the artifact's Tailwind or shadcn token direction and light or dark mode; replace the GitHub pair above when the page is not GitHub-like.",
       'Use FileDiff diffStyle: "split" for side-by-side review and diffStyle: "unified" for stacked reading; keep overflow: "wrap" unless horizontal alignment is essential.',
       "Use @pierre/diffs line annotations, selections, and headers when calling out specific lines so notes stay attached to code.",
     ],

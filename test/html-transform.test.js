@@ -10,12 +10,10 @@ test("injects the Lavish SDK before the closing body tag", () => {
   assert.match(result, /<script src="\/sdk\.js\?key=abc123"><\/script><\/body>/);
 });
 
-test("does not inject Tailwind or DaisyUI design assets so the saved file stays portable", () => {
+test("does not inject Tailwind design assets so the saved file stays portable", () => {
   const html = '<!doctype html><html><head><title>Hi</title></head><body><h1 class="btn">Hi</h1></body></html>';
   const result = injectLavishSdk(html, "abc123");
 
-  assert.doesNotMatch(result, /\/design\/daisyui\.css/);
-  assert.doesNotMatch(result, /\/design\/daisyui-themes\.css/);
   assert.doesNotMatch(result, /\/design\/tailwindcss-browser\.js/);
   assert.doesNotMatch(result, /data-lavish-design/);
 });

@@ -95,12 +95,10 @@ test("home output teaches agents when and how to use Lavish Editor", () => {
   assert.ok(output.help.some((item) => item.includes("portable")));
   assert.ok(output.help.some((item) => item.includes("Tailwind CSS browser runtime v4")));
   assert.ok(output.help.some((item) => item.includes("lavish-axi design")));
-  assert.ok(output.help.some((item) => /prefer.*CDN snippet.*hand-writing styles/i.test(item)));
-  assert.ok(output.help.some((item) => /unless.*explicitly instructed/i.test(item)));
+  assert.ok(output.help.some((item) => /re-themable starting point, not a house theme/i.test(item)));
   assert.ok(output.help.some((item) => /priority order/i.test(item)));
   assert.ok(output.help.some((item) => /subject or product/i.test(item)));
   assert.ok(output.help.some((item) => /current working directory/i.test(item)));
-  assert.ok(output.help.some((item) => /before writing any html/i.test(item)));
   assert.ok(output.help.some((item) => /inspect the project the artifact is about/i.test(item)));
   assert.ok(output.help.some((item) => /previews, proposes, or mocks/i.test(item)));
   assert.ok(output.help.some((item) => /app's own design system/i.test(item)));
@@ -149,8 +147,7 @@ test("top-level help renders static home output without dynamic sessions", async
     assert.match(result.stdout, /Tailwind CSS browser runtime v4/);
     assert.match(result.stdout, /lavish-axi design/);
     assert.match(result.stdout, /does not auto-inject/);
-    assert.match(result.stdout, /prefer.*CDN snippet.*hand-writing styles/i);
-    assert.match(result.stdout, /unless.*explicitly instructed/i);
+    assert.match(result.stdout, /re-themable starting point, not a house theme/i);
     assert.match(result.stdout, /priority order/i);
     assert.match(result.stdout, /subject or product/i);
     assert.match(result.stdout, /current working directory/i);
@@ -169,7 +166,7 @@ test("top-level help renders static home output without dynamic sessions", async
   }
 });
 
-test("design output prints copy-pasteable CDN URLs so agents can opt in to DaisyUI", () => {
+test("design output prints copy-pasteable CDN URLs so agents can opt in to the shadcn token starter", () => {
   const output = createDesignOutput();
 
   assert.match(output.playbook_router.instruction, /MUST open each matching playbook before writing HTML/);
@@ -179,36 +176,28 @@ test("design output prints copy-pasteable CDN URLs so agents can opt in to Daisy
     "Map relationships, flows, state, and architecture",
   );
   assert.match(output.design.summary, /does not auto-inject/);
-  assert.match(output.design.summary, /Tailwind CSS browser runtime v4/);
-  assert.match(output.design.summary, /DaisyUI v5/);
-  assert.match(output.design.summary, /prefer.*CDN snippet.*hand-writing styles/i);
-  assert.match(output.design.summary, /unless.*explicitly instructed/i);
+  assert.match(output.design.summary, /Tailwind CSS browser runtime v4 \+ shadcn\/ui token/);
   assert.match(output.design.summary, /priority order/i);
   assert.match(output.design.summary, /subject or product/i);
   assert.match(output.design.summary, /current working directory/i);
   assert.match(output.design.summary, /previews, proposes, or mocks/i);
   assert.match(output.design.summary, /app's own design system/i);
   assert.doesNotMatch(output.design.summary, /inspect the current project/i);
-  assert.match(output.design.summary, /^Use this .*fallback only if/i);
+  assert.match(output.design.summary, /^Use this .*starter only if/i);
   assert.match(output.design.summary, /no design direction/i);
   assert.match(output.design.summary, /inspect/i);
   assert.match(output.design.summary, /check first/i);
-  assert.match(output.design.cdn_snippet, /cdn\.jsdelivr\.net\/npm\/daisyui@/);
-  assert.match(output.design.cdn_snippet, /cdn\.jsdelivr\.net\/npm\/daisyui@.*\/themes\.css/);
   assert.match(output.design.cdn_snippet, /cdn\.jsdelivr\.net\/npm\/@tailwindcss\/browser@/);
+  assert.match(output.design.cdn_snippet, /type="text\/tailwindcss"/);
+  assert.match(output.design.cdn_snippet, /--primary:/);
+  assert.match(output.design.theme_css, /type="text\/tailwindcss"/);
+  assert.match(output.design.theme_css, /@theme inline/);
   assert.match(output.design.layout_safety_snippet, /min-width: 0/);
   assert.match(output.design.layout_safety_snippet, /overflow-wrap: anywhere/);
   assert.match(output.design.layout_safety_snippet, /max-width: 100%/);
   assert.match(output.design.layout_safety_note, /Optional copy-paste CSS/);
   assert.match(output.design.layout_safety_note, /never auto-injects/);
-  assert.match(
-    output.design.cdn_urls.daisyui,
-    /^https:\/\/cdn\.jsdelivr\.net\/npm\/daisyui@\d+\.\d+\.\d+\/daisyui\.css$/,
-  );
-  assert.match(
-    output.design.cdn_urls.daisyuiThemes,
-    /^https:\/\/cdn\.jsdelivr\.net\/npm\/daisyui@\d+\.\d+\.\d+\/themes\.css$/,
-  );
+  assert.equal("daisyui" in output.design.cdn_urls, false);
   assert.match(
     output.design.cdn_urls.tailwind,
     /^https:\/\/cdn\.jsdelivr\.net\/npm\/@tailwindcss\/browser@\d+\.\d+\.\d+\/dist\/index\.global\.js$/,
@@ -226,27 +215,26 @@ test("design output prints copy-pasteable CDN URLs so agents can opt in to Daisy
   assert.equal(output.diagram_tooling.versions.mermaid, "11.15.0");
   assert.equal("opt_out" in output.design, false);
   assert.equal("rule" in output.design, false);
-  assert.equal(output.design.latest_docs, "https://daisyui.com/components/");
-  assert.equal(output.themes.length, 35);
-  assert.ok(output.themes.includes("luxury"));
-  assert.ok(output.themes.includes("silk"));
+  assert.equal(output.design.latest_docs, "https://ui.shadcn.com/docs/components");
+  assert.ok(output.variants.button.includes("outline"));
+  assert.ok(output.variants.button.includes("ghost"));
   assert.ok(output.components.actions.includes("button"));
   assert.ok(output.components.data_display.includes("card"));
   assert.ok(output.components.feedback.includes("alert"));
-  assert.ok(output.reference.button.classes.includes("btn-primary"));
-  assert.match(output.reference.modal.syntax, /<dialog/);
+  assert.match(output.reference.button.variants.default, /bg-primary/);
+  assert.match(output.reference.dialog.syntax, /<dialog/);
   assert.ok(output.reference.table.notes.some((item) => item.includes("overflow-x-auto")));
-  assert.ok(output.reference.drawer.notes.some((item) => item.includes("drawer-toggle")));
-  assert.ok(output.reference.mockup.notes.some((item) => item.includes("Keep `data-prefix` short")));
-  assert.ok(output.reference.mockup.notes.some((item) => item.includes("line numbers")));
 });
 
-test("design output recommends luxury as the default theme and warns against @apply on DaisyUI classes", () => {
+test("design output declares no default theme and warns that an unknown utility aborts the runtime compile", () => {
   const output = createDesignOutput();
 
-  assert.ok(output.theme_usage.some((item) => /default.*luxury|luxury.*default/i.test(item)));
-  assert.ok(output.theme_usage.some((item) => item.includes("@apply") && /daisyui/i.test(item)));
-  assert.ok(output.theme_usage.some((item) => /aborts the entire|no Tailwind styles/i.test(item)));
+  assert.ok(output.theme_usage.some((item) => /no default theme/i.test(item)));
+  assert.ok(output.theme_usage.some((item) => /dark.*class|class.*dark/i.test(item) && /dark mode/i.test(item)));
+  assert.ok(
+    output.theme_usage.some((item) => item.includes("bg-background") && item.includes("text-muted-foreground")),
+  );
+  assert.ok(output.theme_usage.some((item) => /aborts the entire compile/i.test(item)));
 });
 
 test("playbook index output lists known playbooks with concise descriptions", () => {
@@ -1335,17 +1323,17 @@ test("open can resume a session without opening another browser window", () => {
   assert.match(getCommandHelp("playbook"), /input/);
   assert.doesNotMatch(getCommandHelp("playbook"), new RegExp(`${"di"}ff, input`));
   assert.doesNotMatch(getCommandHelp("playbook"), /interactive/);
-  assert.match(getCommandHelp("design"), /DaisyUI/);
+  assert.match(getCommandHelp("design"), /shadcn/);
   assert.match(getCommandHelp("design"), /lavish-axi design/);
   assert.match(getCommandHelp("design"), /portable/);
-  assert.match(getCommandHelp("design"), /prefer.*CDN snippet.*hand-writing styles/i);
+  assert.match(getCommandHelp("design"), /rather than hand-writing styles/i);
   assert.match(getCommandHelp("design"), /unless.*explicitly instructed/i);
   assert.match(getCommandHelp("design"), /priority order/i);
   assert.match(getCommandHelp("design"), /project the artifact is about/i);
   assert.match(getCommandHelp("design"), /current working directory/i);
   assert.match(getCommandHelp("design"), /previews, proposes, or mocks/i);
   assert.match(getCommandHelp("design"), /app's own design system/i);
-  assert.match(getCommandHelp("design"), /fallback, not the default/i);
+  assert.match(getCommandHelp("design"), /re-themable starting point, not a house theme/i);
   assert.match(getCommandHelp("design"), /inspect the subject project/i);
   assert.doesNotMatch(getCommandHelp("design"), /inspect the current project/i);
   assert.doesNotMatch(getCommandHelp("design"), /auto-injects/);

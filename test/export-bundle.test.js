@@ -2376,12 +2376,11 @@ test("scrubs file URLs from non-executable and preserved script bodies", async (
 });
 
 test("resolves root-absolute references through resolveAbsolute (e.g. legacy /design assets)", async () => {
-  const html =
-    '<!doctype html><html><head><link rel="stylesheet" href="/design/daisyui.css"></head><body></body></html>';
+  const html = '<!doctype html><html><head><link rel="stylesheet" href="/design/theme.css"></head><body></body></html>';
   const { html: out } = await buildSelfContainedHtml(html, {
     baseDir: "/art",
-    readLocalFile: localReader({ "/pkg/design/daisyui.css": ".btn{color:blue}" }),
-    resolveAbsolute: (refPath) => (refPath === "/design/daisyui.css" ? "/pkg/design/daisyui.css" : null),
+    readLocalFile: localReader({ "/pkg/design/theme.css": ".btn{color:blue}" }),
+    resolveAbsolute: (refPath) => (refPath === "/design/theme.css" ? "/pkg/design/theme.css" : null),
   });
 
   assert.match(out, /<style>\.btn\{color:blue\}<\/style>/);
@@ -2451,15 +2450,15 @@ test("default reader allows trusted root-absolute mapped design assets outside t
     const designDir = path.join(root, "pkg", "design");
     await mkdir(artDir, { recursive: true });
     await mkdir(designDir, { recursive: true });
-    const designAsset = path.join(designDir, "daisyui.css");
+    const designAsset = path.join(designDir, "theme.css");
     await writeFile(designAsset, ".btn{color:blue}");
 
     const html =
-      '<!doctype html><html><head><link rel="stylesheet" href="/design/daisyui.css"></head><body></body></html>';
+      '<!doctype html><html><head><link rel="stylesheet" href="/design/theme.css"></head><body></body></html>';
     const { html: out, warnings } = await buildSelfContainedHtml(html, {
       baseDir: artDir,
       confineDir: artDir,
-      resolveAbsolute: (refPath) => (refPath === "/design/daisyui.css" ? designAsset : null),
+      resolveAbsolute: (refPath) => (refPath === "/design/theme.css" ? designAsset : null),
     });
 
     assert.match(out, /<style>\.btn\{color:blue\}<\/style>/);
