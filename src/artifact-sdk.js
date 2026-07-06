@@ -165,12 +165,25 @@ export function classifyHorizontalOverflow({ scrollWidth, clientWidth, overflowX
 // hard clip (hidden/clip - content invisible) from a visible spill: a spill's overflow bubbles
 // into every unconstrained block ancestor's own scrollHeight too, so callers must dedup those
 // against the innermost element actually responsible before reporting.
-export function classifyVerticalOverflow({ scrollHeight, clientHeight, overflowY, hasText, isTruncated, epsilon = 1 }) {
+export function classifyVerticalOverflow({
+  scrollHeight,
+  clientHeight,
+  overflowY,
+  hasText,
+  isTruncated,
+  epsilon = 1,
+  spillFloorPx = 0,
+}) {
   const overflowPx = clientHeight > 0 ? scrollHeight - clientHeight : 0;
   if (overflowPx <= epsilon) return null;
   const scrollable = overflowY === "auto" || overflowY === "scroll";
   if (scrollable || !hasText || isTruncated) return null;
   const clips = overflowY === "hidden" || overflowY === "clip";
+  // A visible spill (overflow left at its default "visible") smaller than a fraction of the line
+  // box is line-height rounding - e.g. `leading-none` letting a glyph poke a pixel or two below the
+  // box - not a wrapped line escaping. A real spilled line clears the floor by a full line height.
+  // Hidden/clip content is actually cut off, so it is reported regardless of magnitude.
+  if (!clips && overflowPx < spillFloorPx) return null;
   return { overflowPx, kind: "clipped-text", clips };
 }
 
@@ -587,6 +600,9 @@ export function createArtifactSdk(
 
   const layoutAuditOverflowEpsilon = 1;
   const layoutAuditErrorOverflowPx = 4;
+  // A visible vertical text spill below this fraction of the element's font size is line-height
+  // rounding (e.g. `leading-none`), not a wrapped line escaping its box.
+  const layoutAuditSpillFloorRatio = 0.35;
   const layoutAuditSettleMs = 180;
   const layoutAuditMaxWaitMs = 2000;
   let layoutAuditTimer = 0;
@@ -727,6 +743,7 @@ export function createArtifactSdk(
       hasText,
       isTruncated,
       epsilon: layoutAuditOverflowEpsilon,
+      spillFloorPx: toPixelNumber(style.fontSize) * layoutAuditSpillFloorRatio,
     });
     if (vertical) {
       if (vertical.clips) {

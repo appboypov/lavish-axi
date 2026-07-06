@@ -195,7 +195,7 @@ test("fragmentsSignificantlyOverlap ignores sub-threshold seam overlap between a
 });
 
 test("classifyVerticalOverflow flags a fixed-height badge whose wrapped label spills out with default overflow", () => {
-  // DaisyUI-style badges/pills rarely set overflow-y at all, so it stays at its default
+  // Badges/pills rarely set overflow-y at all, so it stays at its default
   // "visible" - the wrapped second word isn't clipped, it just spills outside the pill shape.
   const finding = classifyVerticalOverflow({
     scrollHeight: 40,
@@ -218,6 +218,47 @@ test("classifyVerticalOverflow marks hidden/clip overflow-y as a hard clip", () 
   });
 
   assert.deepEqual(finding, { overflowPx: 16, kind: "clipped-text", clips: true });
+});
+
+test("classifyVerticalOverflow ignores a tiny visible spill within the line-height rounding floor", () => {
+  // A `leading-none` heading lets a glyph poke ~2px below its line box; with a 24px font the
+  // spill floor (0.35 * 24 = 8.4px) absorbs it so it is not reported as a clip.
+  const finding = classifyVerticalOverflow({
+    scrollHeight: 26,
+    clientHeight: 24,
+    overflowY: "visible",
+    hasText: true,
+    isTruncated: false,
+    spillFloorPx: 24 * 0.35,
+  });
+
+  assert.equal(finding, null);
+});
+
+test("classifyVerticalOverflow still flags a wrapped-line visible spill that clears the floor", () => {
+  const finding = classifyVerticalOverflow({
+    scrollHeight: 40,
+    clientHeight: 24,
+    overflowY: "visible",
+    hasText: true,
+    isTruncated: false,
+    spillFloorPx: 24 * 0.35,
+  });
+
+  assert.deepEqual(finding, { overflowPx: 16, kind: "clipped-text", clips: false });
+});
+
+test("classifyVerticalOverflow reports a small hidden clip regardless of the spill floor", () => {
+  const finding = classifyVerticalOverflow({
+    scrollHeight: 26,
+    clientHeight: 24,
+    overflowY: "hidden",
+    hasText: true,
+    isTruncated: false,
+    spillFloorPx: 24 * 0.35,
+  });
+
+  assert.deepEqual(finding, { overflowPx: 2, kind: "clipped-text", clips: true });
 });
 
 test("classifyVerticalOverflow ignores intentionally scrollable containers", () => {
