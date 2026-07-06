@@ -1,22 +1,7 @@
 <h1 align="center">lavish-axi</h1>
 <p align="center">
-  <a href="https://github.com/kunchenguid/lavish-axi/actions/workflows/ci.yml"
-    ><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kunchenguid/lavish-axi/ci.yml?style=flat-square&label=ci"
-  /></a>
-  <a href="https://github.com/kunchenguid/lavish-axi/actions/workflows/release-please.yml"
-    ><img alt="Release" src="https://img.shields.io/github/actions/workflow/status/kunchenguid/lavish-axi/release-please.yml?style=flat-square&label=release"
-  /></a>
-  <a href="https://www.npmjs.com/package/lavish-axi"
-    ><img alt="npm" src="https://img.shields.io/npm/v/lavish-axi?style=flat-square"
-  /></a>
   <a href="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-blue?style=flat-square"
     ><img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-blue?style=flat-square"
-  /></a>
-  <a href="https://x.com/kunchenguid"
-    ><img alt="X" src="https://img.shields.io/badge/X-@kunchenguid-black?style=flat-square"
-  /></a>
-  <a href="https://discord.gg/Wsy2NpnZDu"
-    ><img alt="Discord" src="https://img.shields.io/discord/1439901831038763092?style=flat-square&label=discord"
   /></a>
 </p>
 
@@ -48,11 +33,10 @@ Lavish Editor is an [AXI](https://axi.md), which means -
 Install the Lavish skill in the [Agent Skills](https://agentskills.io) format with [`npx skills`](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add kunchenguid/lavish-axi --skill lavish
+npx skills add appboypov/lavish-axi --skill lavish
 ```
 
-That is the entire setup - no npm install needed.
-The skill teaches your agent to run Lavish through `npx -y lavish-axi`, so the CLI comes along on demand.
+The skill teaches your agent to run Lavish through the `lavish-axi` CLI, so install the CLI globally too (`npm install -g lavish-axi`) and the skill invokes it directly.
 Its frontmatter also includes Hermes Agent metadata, so Hermes-compatible harnesses can categorize and surface it as a first-class productivity skill.
 This installs the public `lavish` skill.
 The repository also contains an internal `lavish-design` brand skill for maintainers; default `npx skills add ... --list` and skills.sh discovery hide it unless `INSTALL_INTERNAL_SKILLS=1` is set.
@@ -71,13 +55,13 @@ By default the skill lands in the current project's skills directory (`.claude/s
 
 The skill is the recommended path, but it is not the only one.
 
-### Zero setup
+### Direct CLI
 
-Lavish is an AXI, so any capable agent can run the CLI directly with nothing installed at all.
+Lavish is an AXI, so any capable agent can run the CLI directly once it is installed.
 Just tell your agent:
 
 ```
-Use `npx lavish-axi` to write a product or technical plan for what we discussed.
+Use `lavish-axi` to write a product or technical plan for what we discussed.
 ```
 
 ### Session hook
@@ -97,7 +81,7 @@ Unlike the skill, the hook also shows your live open sessions, so a fresh agent 
 ### From source
 
 ```sh
-git clone https://github.com/kunchenguid/lavish-axi.git
+git clone https://github.com/appboypov/lavish-axi.git
 cd lavish-axi
 pnpm install --frozen-lockfile
 pnpm run build

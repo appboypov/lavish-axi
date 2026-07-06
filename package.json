@@ -1,6 +1,6 @@
 {
   "name": "lavish-axi",
-  "version": "0.1.36",
+  "version": "0.1.36-local",
   "packageManager": "pnpm@11.1.1",
   "description": "HTML is the new markdown. Lavish is the new editor for your HTML artifacts.",
   "type": "module",
@@ -22,7 +22,6 @@
     "lint": "eslint bin src test scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepack": "npm run build",
     "prepare": "npm run build",
     "test": "node --test",
     "typecheck": "tsc --noEmit"
@@ -58,13 +57,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kunchenguid/lavish-axi.git"
+    "url": "git+https://github.com/appboypov/lavish-axi.git"
   },
   "bugs": {
-    "url": "https://github.com/kunchenguid/lavish-axi/issues"
+    "url": "https://github.com/appboypov/lavish-axi/issues"
   },
-  "homepage": "https://github.com/kunchenguid/lavish-axi#readme",
-  "publishConfig": {
-    "access": "public"
-  }
+  "homepage": "https://github.com/appboypov/lavish-axi#readme"
 }

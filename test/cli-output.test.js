@@ -51,7 +51,7 @@ function setupHooksEnv(homeDir, stateDir) {
   return { ...env, HOME: homeDir, LAVISH_AXI_STATE_DIR: stateDir };
 }
 
-test("CLI version tracks package.json so release-please bumps reach the published binary", async () => {
+test("CLI version tracks package.json", async () => {
   const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   assert.equal(VERSION, packageJson.version);
 });
