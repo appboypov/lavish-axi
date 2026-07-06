@@ -68,7 +68,7 @@ test("home output teaches agents when and how to use Lavish Editor", () => {
   assert.equal("use_cases" in output, false);
   assert.equal("example_use_cases" in output, false);
   assert.equal("artifact_guidance" in output, false);
-  assert.ok(output.visual_guidance.length <= 5);
+  assert.ok(output.visual_guidance.length <= 6);
   assert.ok(output.visual_guidance.some((item) => item.includes("visual hierarchy")));
   assert.ok(
     output.visual_guidance.some((item) => /screenshot/i.test(item) && /embed/i.test(item) && /prose/i.test(item)),
@@ -95,7 +95,7 @@ test("home output teaches agents when and how to use Lavish Editor", () => {
   assert.ok(output.help.some((item) => item.includes("portable")));
   assert.ok(output.help.some((item) => item.includes("Tailwind CSS browser runtime v4")));
   assert.ok(output.help.some((item) => item.includes("lavish-axi design")));
-  assert.ok(output.help.some((item) => /re-themable starting point, not a house theme/i.test(item)));
+  assert.ok(output.help.some((item) => /dark-first shadcn dashboard theme/i.test(item)));
   assert.ok(output.help.some((item) => /priority order/i.test(item)));
   assert.ok(output.help.some((item) => /subject or product/i.test(item)));
   assert.ok(output.help.some((item) => /current working directory/i.test(item)));
@@ -147,7 +147,7 @@ test("top-level help renders static home output without dynamic sessions", async
     assert.match(result.stdout, /Tailwind CSS browser runtime v4/);
     assert.match(result.stdout, /lavish-axi design/);
     assert.match(result.stdout, /does not auto-inject/);
-    assert.match(result.stdout, /re-themable starting point, not a house theme/i);
+    assert.match(result.stdout, /dark-first shadcn dashboard theme/i);
     assert.match(result.stdout, /priority order/i);
     assert.match(result.stdout, /subject or product/i);
     assert.match(result.stdout, /current working directory/i);
@@ -176,7 +176,7 @@ test("design output prints copy-pasteable CDN URLs so agents can opt in to the s
     "Map relationships, flows, state, and architecture",
   );
   assert.match(output.design.summary, /does not auto-inject/);
-  assert.match(output.design.summary, /Tailwind CSS browser runtime v4 \+ shadcn\/ui token/);
+  assert.match(output.design.summary, /Tailwind CSS browser runtime v4 \+ dark-first shadcn dashboard/);
   assert.match(output.design.summary, /priority order/i);
   assert.match(output.design.summary, /subject or product/i);
   assert.match(output.design.summary, /current working directory/i);
@@ -213,6 +213,28 @@ test("design output prints copy-pasteable CDN URLs so agents can opt in to the s
     /^https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@\d+\.\d+\.\d+\/dist\/mermaid\.esm\.min\.mjs$/,
   );
   assert.equal(output.diagram_tooling.versions.mermaid, "11.15.0");
+  assert.match(output.chart_tooling.use_when, /quantitative data|numbers reads more clearly/i);
+  assert.match(output.chart_tooling.chart_cdn_snippet, /cdn\.jsdelivr\.net\/npm\/chart\.js@\d+\.\d+\.\d+/);
+  assert.match(output.chart_tooling.chart_cdn_snippet, /window\.lavishChartColors/);
+  assert.match(output.chart_tooling.chart_cdn_snippet, /Chart\.defaults\.font\.family/);
+  assert.match(
+    output.chart_tooling.cdn_urls.chart,
+    /^https:\/\/cdn\.jsdelivr\.net\/npm\/chart\.js@\d+\.\d+\.\d+\/dist\/chart\.umd\.min\.js$/,
+  );
+  assert.equal(output.chart_tooling.versions.chart, "4.4.1");
+  assert.ok(output.chart_tooling.chart_types.includes("bar"));
+  assert.match(output.chart_tooling.chart_cdn_snippet, /window\.lavishChartColor\b/);
+  assert.match(output.chart_tooling.chart_cdn_snippet, /MutationObserver/);
+  assert.match(output.chart_tooling.chart_cdn_snippet, /Chart\.getChart/);
+  assert.match(output.chart_tooling.chart_cdn_snippet, /plugins\.tooltip/);
+  assert.ok(output.chart_tooling.notes.some((item) => /sparkline/i.test(item)));
+  assert.match(output.reference.stat_tile.syntax, /tabular-nums/);
+  assert.match(output.reference.collapsible.syntax, /<details/);
+  assert.match(output.reference.checklist.syntax, /type="checkbox"/);
+  assert.match(output.reference.segmented.syntax, /has-\[:checked\]/);
+  assert.match(output.reference.timeline.syntax, /Phase 1/);
+  assert.match(output.reference.card.variants.chosen, /ring-primary/);
+  assert.match(output.reference.tabs.syntax, /addEventListener/);
   assert.equal("opt_out" in output.design, false);
   assert.equal("rule" in output.design, false);
   assert.equal(output.design.latest_docs, "https://ui.shadcn.com/docs/components");
@@ -226,10 +248,10 @@ test("design output prints copy-pasteable CDN URLs so agents can opt in to the s
   assert.ok(output.reference.table.notes.some((item) => item.includes("overflow-x-auto")));
 });
 
-test("design output declares no default theme and warns that an unknown utility aborts the runtime compile", () => {
+test("design output declares its dark-first dashboard theme and warns that an unknown utility aborts the runtime compile", () => {
   const output = createDesignOutput();
 
-  assert.ok(output.theme_usage.some((item) => /no default theme/i.test(item)));
+  assert.ok(output.theme_usage.some((item) => /dark-first shadcn dashboard theme/i.test(item)));
   assert.ok(output.theme_usage.some((item) => /dark.*class|class.*dark/i.test(item) && /dark mode/i.test(item)));
   assert.ok(
     output.theme_usage.some((item) => item.includes("bg-background") && item.includes("text-muted-foreground")),
@@ -306,7 +328,7 @@ test("code playbook detail output requires verified @pierre/diffs rendering", ()
 test("plan playbook detail output has polished guidance copy", () => {
   const output = createPlaybookOutput(["plan"]);
 
-  assert.ok(output.playbook.structure.some((item) => item.includes("Then describe a proposed approach")));
+  assert.ok(output.playbook.structure.some((item) => item.includes("Describe the proposed approach")));
   assert.ok(output.playbook.structure.every((item) => !item.includes("Then describe the a proposed approach")));
 });
 
@@ -1333,7 +1355,7 @@ test("open can resume a session without opening another browser window", () => {
   assert.match(getCommandHelp("design"), /current working directory/i);
   assert.match(getCommandHelp("design"), /previews, proposes, or mocks/i);
   assert.match(getCommandHelp("design"), /app's own design system/i);
-  assert.match(getCommandHelp("design"), /re-themable starting point, not a house theme/i);
+  assert.match(getCommandHelp("design"), /re-themable starting point, not a fixed house theme/i);
   assert.match(getCommandHelp("design"), /inspect the subject project/i);
   assert.doesNotMatch(getCommandHelp("design"), /inspect the current project/i);
   assert.doesNotMatch(getCommandHelp("design"), /auto-injects/);

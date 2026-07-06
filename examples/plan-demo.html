@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cookie auth plan · Lavish demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=JetBrains+Mono:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:is(.dark *));
+
+      :root {
+        --radius: 0.625rem;
+        --background: oklch(1 0 0);
+        --foreground: oklch(0.145 0.008 326);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.145 0.008 326);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.145 0.008 326);
+        --primary: oklch(0.505 0.213 27.518);
+        --primary-foreground: oklch(0.971 0.013 17.38);
+        --secondary: oklch(0.967 0.001 286.375);
+        --secondary-foreground: oklch(0.21 0.006 285.885);
+        --muted: oklch(0.96 0.003 325.6);
+        --muted-foreground: oklch(0.542 0.034 322.5);
+        --accent: oklch(0.96 0.003 325.6);
+        --accent-foreground: oklch(0.212 0.019 322.12);
+        --destructive: oklch(0.577 0.245 27.325);
+        --destructive-foreground: oklch(0.971 0.013 17.38);
+        --warning: oklch(0.72 0.15 78);
+        --border: oklch(0.922 0.005 325.62);
+        --input: oklch(0.922 0.005 325.62);
+        --ring: oklch(0.711 0.019 323.02);
+        --chart-1: oklch(0.837 0.128 66.29);
+        --chart-2: oklch(0.705 0.213 47.604);
+        --chart-3: oklch(0.646 0.222 41.116);
+        --chart-4: oklch(0.553 0.195 38.402);
+        --chart-5: oklch(0.47 0.157 37.304);
+      }
+
+      .dark {
+        --radius: 1.25rem;
+        --background: #070507;
+        --foreground: oklch(0.985 0 0);
+        --card: #1d161e;
+        --card-foreground: oklch(0.985 0 0);
+        --popover: #1d161e;
+        --popover-foreground: oklch(0.985 0 0);
+        --primary: #b80612;
+        --primary-foreground: oklch(0.971 0.013 17.38);
+        --secondary: #231c25;
+        --secondary-foreground: oklch(0.985 0 0);
+        --muted: #231c25;
+        --muted-foreground: oklch(0.725 0.025 323.02);
+        --accent: #2b232d;
+        --accent-foreground: oklch(0.985 0 0);
+        --destructive: oklch(0.704 0.191 22.216);
+        --destructive-foreground: oklch(0.985 0 0);
+        --warning: #f5b940;
+        --border: oklch(1 0 0 / 8%);
+        --input: oklch(0.27 0.02 323.2);
+        --ring: oklch(0.54 0.18 25.7);
+        --chart-1: #ff6a00;
+        --chart-2: #f04a12;
+        --chart-3: #b80612;
+        --chart-4: oklch(0.78 0.16 65.3);
+        --chart-5: oklch(0.47 0.11 35.4);
+      }
+
+      @theme inline {
+        --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+        --tracking-eyebrow: 0.14em;
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-popover: var(--popover);
+        --color-popover-foreground: var(--popover-foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-accent-foreground: var(--accent-foreground);
+        --color-destructive: var(--destructive);
+        --color-destructive-foreground: var(--destructive-foreground);
+        --color-warning: var(--warning);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --color-chart-1: var(--chart-1);
+        --color-chart-2: var(--chart-2);
+        --color-chart-3: var(--chart-3);
+        --color-chart-4: var(--chart-4);
+        --color-chart-5: var(--chart-5);
+        --radius-sm: calc(var(--radius) * 0.6);
+        --radius-md: calc(var(--radius) * 0.8);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) * 1.4);
+        --radius-2xl: calc(var(--radius) * 1.8);
+        --radius-3xl: calc(var(--radius) * 2.2);
+        --radius-4xl: calc(var(--radius) * 2.6);
+      }
+
+      @layer base {
+        * {
+          border-color: var(--border);
+        }
+        body {
+          background-color: var(--background);
+          color: var(--foreground);
+          font-family: var(--font-sans);
+        }
+        .dark body {
+          background:
+            radial-gradient(circle at 72% 0%, color-mix(in oklch, var(--primary), transparent 86%), transparent 34rem),
+            linear-gradient(180deg, color-mix(in oklch, var(--background), white 2%), var(--background) 18rem);
+          background-attachment: fixed;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+      (function () {
+        var token = function (name, fallback) {
+          var value = getComputedStyle(document.documentElement).getPropertyValue(name);
+          return (value || fallback).trim();
+        };
+        window.lavishChartColors = function () {
+          return [
+            token("--chart-1", "#ff6a00"),
+            token("--chart-2", "#f04a12"),
+            token("--chart-3", "#b80612"),
+            token("--chart-4", "#e8a33d"),
+            token("--chart-5", "#7a2f12"),
+          ];
+        };
+        window.lavishChartColor = function (index) {
+          var colors = window.lavishChartColors();
+          return colors[((index % colors.length) + colors.length) % colors.length];
+        };
+        function applyChartTheme() {
+          Chart.defaults.font.family = token("--font-sans", "system-ui, sans-serif");
+          Chart.defaults.color = token("--muted-foreground", "#71717a");
+          Chart.defaults.borderColor = token("--border", "rgba(0,0,0,0.1)");
+          Chart.defaults.scale.grid.color = token("--border", "rgba(0,0,0,0.1)");
+          Chart.defaults.plugins.legend.labels.color = token("--muted-foreground", "#71717a");
+          var tooltip = Chart.defaults.plugins.tooltip;
+          tooltip.backgroundColor = token("--card", "#ffffff");
+          tooltip.titleColor = token("--foreground", "#111111");
+          tooltip.bodyColor = token("--muted-foreground", "#71717a");
+          tooltip.borderColor = token("--border", "rgba(0,0,0,0.1)");
+          tooltip.borderWidth = 1;
+          tooltip.cornerRadius = 12;
+          tooltip.padding = 10;
+        }
+        applyChartTheme();
+        new MutationObserver(function () {
+          applyChartTheme();
+          document.querySelectorAll("canvas").forEach(function (canvas) {
+            var chart = Chart.getChart(canvas);
+            if (chart) chart.update();
+          });
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="mx-auto max-w-5xl px-4 py-8">
+      <header
+        class="sticky top-0 z-40 -mx-4 mb-8 flex items-center justify-between gap-4 border-b border-border bg-background/80 px-4 py-3 backdrop-blur"
+      >
+        <div class="flex items-center gap-3">
+          <h1 class="text-lg font-semibold">Cookie auth plan</h1>
+          <span
+            class="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-transparent bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground"
+            >Proposal</span
+          >
+          <span
+            class="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-transparent bg-destructive/15 px-2 py-0.5 text-xs font-medium text-destructive"
+            >2 open questions</span
+          >
+        </div>
+        <button
+          type="button"
+          onclick="document.documentElement.classList.toggle('dark')"
+          aria-label="Toggle dark and light mode"
+          class="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-card-foreground transition-colors hover:bg-accent"
+        >
+          <span class="hidden text-sm dark:inline">&#9788;</span>
+          <span class="text-sm dark:hidden">&#9790;</span>
+        </button>
+      </header>
+
+      <p class="mb-8 text-base text-muted-foreground">
+        <span class="font-medium text-foreground">TLDR:</span> Move the login token into an httpOnly cookie so sessions
+        survive reloads and resist XSS, then protect routes with one middleware check. No user-facing screens change.
+      </p>
+
+      <section class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div
+          class="flex flex-col gap-2 rounded-[min(var(--radius-4xl),24px)] bg-card p-5 text-card-foreground shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10"
+        >
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Endpoints</p>
+          <p class="text-3xl font-semibold tabular-nums leading-none">3</p>
+          <span
+            class="inline-flex w-fit items-center gap-1 rounded-2xl bg-chart-1/15 px-2 py-0.5 text-xs font-medium text-chart-1"
+            >2 done</span
+          >
+        </div>
+        <div
+          class="flex flex-col gap-2 rounded-[min(var(--radius-4xl),24px)] bg-card p-5 text-card-foreground shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10"
+        >
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Risks</p>
+          <p class="text-3xl font-semibold tabular-nums leading-none">2</p>
+          <span
+            class="inline-flex w-fit items-center gap-1 rounded-2xl bg-destructive/15 px-2 py-0.5 text-xs font-medium text-destructive"
+            >1 high</span
+          >
+        </div>
+        <div
+          class="col-span-2 flex flex-col gap-2 rounded-[min(var(--radius-4xl),24px)] bg-card p-5 text-card-foreground shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10"
+        >
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Test pass rate</p>
+          <p class="text-3xl font-semibold tabular-nums leading-none">92%</p>
+          <div class="h-12"><canvas id="spark" aria-label="Test pass rate trend"></canvas></div>
+        </div>
+      </section>
+
+      <h2 class="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Decision</h2>
+      <section class="mb-8 grid gap-4 md:grid-cols-2">
+        <div
+          class="flex flex-col gap-5 overflow-hidden rounded-[min(var(--radius-4xl),24px)] bg-card py-5 text-sm text-card-foreground shadow-sm ring-2 ring-primary/60 dark:ring-primary/50"
+        >
+          <div class="grid auto-rows-min items-start gap-1.5 px-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-medium">httpOnly cookie</h3>
+              <span
+                class="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-transparent bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground"
+                >Chosen</span
+              >
+            </div>
+            <p class="text-sm text-muted-foreground">
+              Token unreadable to JS, survives SSR, works with our Prisma setup.
+            </p>
+          </div>
+        </div>
+        <div
+          class="flex flex-col gap-5 overflow-hidden rounded-[min(var(--radius-4xl),24px)] bg-card py-5 text-sm text-card-foreground opacity-60 shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10"
+        >
+          <div class="grid auto-rows-min items-start gap-1.5 px-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-medium">localStorage token</h3>
+              <span
+                class="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-border px-2 py-0.5 text-xs font-medium text-foreground"
+                >Rejected</span
+              >
+            </div>
+            <p class="text-sm text-muted-foreground">XSS-readable and breaks SSR hydration in Next.js.</p>
+          </div>
+        </div>
+      </section>
+
+      <div data-tabs class="mb-8">
+        <div
+          role="tablist"
+          class="inline-flex h-9 items-center justify-center rounded-full bg-secondary p-1 text-muted-foreground"
+        >
+          <button
+            role="tab"
+            data-tab="detail"
+            data-state="active"
+            class="inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-medium data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+          >
+            Detail
+          </button>
+          <button
+            role="tab"
+            data-tab="risks"
+            class="inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-medium data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+          >
+            Risks
+          </button>
+        </div>
+
+        <div data-panel="detail" class="mt-4 grid gap-2">
+          <details class="group rounded-md bg-secondary">
+            <summary
+              class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden"
+            >
+              <span>Sets the JWT as an httpOnly cookie on login</span>
+              <span class="text-muted-foreground transition-transform group-open:rotate-90">&#8250;</span>
+            </summary>
+            <div class="px-4 pb-3 text-sm text-muted-foreground">
+              <code class="font-mono text-xs"
+                >cookies().set("token", jwt, { httpOnly: true, secure: true, sameSite: "strict" })</code
+              >
+              in the login route response.
+            </div>
+          </details>
+          <details class="group rounded-md bg-secondary">
+            <summary
+              class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden"
+            >
+              <span>Protects routes by checking the cookie</span>
+              <span class="text-muted-foreground transition-transform group-open:rotate-90">&#8250;</span>
+            </summary>
+            <div class="px-4 pb-3 text-sm text-muted-foreground">
+              <code class="font-mono text-xs">middleware.ts</code> reads the cookie and redirects when it is missing.
+            </div>
+          </details>
+        </div>
+
+        <div data-panel="risks" class="mt-4 hidden">
+          <div class="relative w-full overflow-x-auto rounded-md bg-card ring-1 ring-foreground/10">
+            <table class="w-full caption-bottom text-sm">
+              <thead>
+                <tr class="border-b border-border">
+                  <th
+                    class="h-10 px-3 text-left align-middle text-xs font-medium uppercase tracking-wide text-muted-foreground"
+                  >
+                    Risk
+                  </th>
+                  <th
+                    class="h-10 px-3 text-left align-middle text-xs font-medium uppercase tracking-wide text-muted-foreground"
+                  >
+                    Severity
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-border hover:bg-secondary/60">
+                  <td class="px-3 py-2.5 align-middle">cookies().set() may be Server-Action only</td>
+                  <td class="px-3 py-2.5 align-middle tabular-nums">High</td>
+                </tr>
+                <tr class="border-b border-border hover:bg-secondary/60">
+                  <td class="px-3 py-2.5 align-middle">CSRF surface on state-changing routes</td>
+                  <td class="px-3 py-2.5 align-middle tabular-nums">Medium</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Load by route</h2>
+      <div
+        class="mb-8 rounded-[min(var(--radius-4xl),24px)] bg-card p-5 shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10"
+      >
+        <canvas id="bars" height="120" aria-label="Requests by route"></canvas>
+      </div>
+
+      <h2 class="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Next actions</h2>
+      <div class="mb-8 grid gap-1">
+        <label class="flex items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-secondary/60">
+          <input type="checkbox" class="peer size-4 shrink-0 accent-primary" checked />
+          <span class="peer-checked:text-muted-foreground peer-checked:line-through">Generate and hash tokens</span>
+        </label>
+        <label class="flex items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-secondary/60">
+          <input type="checkbox" class="peer size-4 shrink-0 accent-primary" />
+          <span class="peer-checked:text-muted-foreground peer-checked:line-through"
+            >Set the cookie in the login route</span
+          >
+        </label>
+        <label class="flex items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-secondary/60">
+          <input type="checkbox" class="peer size-4 shrink-0 accent-primary" />
+          <span class="peer-checked:text-muted-foreground peer-checked:line-through"
+            >Write the route-protection middleware</span
+          >
+        </label>
+      </div>
+
+      <h2 class="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Roadmap</h2>
+      <ol class="mb-8 flex flex-col gap-4 sm:flex-row sm:gap-3">
+        <li class="flex-1 rounded-md bg-secondary p-4">
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Phase 1</p>
+          <p class="mt-1 text-sm font-medium">Ship cookie auth</p>
+        </li>
+        <li class="flex-1 rounded-md bg-secondary p-4">
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Phase 2</p>
+          <p class="mt-1 text-sm font-medium">Protect routes</p>
+        </li>
+        <li class="flex-1 rounded-md bg-secondary p-4">
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">Phase 3</p>
+          <p class="mt-1 text-sm font-medium">Add CSRF tokens</p>
+        </li>
+      </ol>
+
+      <div
+        role="alert"
+        class="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive ring-1 ring-destructive/25"
+      >
+        <h5 class="mb-1 font-medium leading-none tracking-tight">Open question</h5>
+        <div class="text-sm">Does cookies().set() work inside a Route Handler, or only a Server Action?</div>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll("[data-tabs]").forEach(function (root) {
+        root.querySelectorAll("[data-tab]").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            root.querySelectorAll("[data-tab]").forEach(function (t) {
+              t.dataset.state = t === tab ? "active" : "inactive";
+            });
+            root.querySelectorAll("[data-panel]").forEach(function (p) {
+              p.classList.toggle("hidden", p.dataset.panel !== tab.dataset.tab);
+            });
+          });
+        });
+      });
+
+      new Chart(document.getElementById("spark"), {
+        type: "line",
+        data: {
+          labels: ["", "", "", "", "", ""],
+          datasets: [
+            {
+              data: [70, 74, 80, 78, 88, 92],
+              borderColor: function (c) {
+                return lavishChartColor(0);
+              },
+              borderWidth: 2,
+              fill: false,
+              tension: 0.4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          elements: { point: { radius: 0 } },
+          scales: { x: { display: false }, y: { display: false } },
+        },
+      });
+
+      new Chart(document.getElementById("bars"), {
+        type: "bar",
+        data: {
+          labels: ["/login", "/register", "/me", "/logout"],
+          datasets: [
+            {
+              label: "Requests / min",
+              data: [420, 130, 610, 90],
+              backgroundColor: function (c) {
+                return lavishChartColor(c.dataIndex);
+              },
+              borderRadius: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+        },
+      });
+    </script>
+  </body>
+</html>
